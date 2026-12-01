@@ -149,7 +149,7 @@ export const getShareholderFeedById = createAsyncThunk<
 )
 
 export const getShareholderDraft = createAsyncThunk<
-  Shareholder,
+  Shareholder | null,
   void,
   { rejectValue: string }
 >('shareholders/getShareholderDraft', async (_, { rejectWithValue }) => {
@@ -157,6 +157,9 @@ export const getShareholderDraft = createAsyncThunk<
     const response = await api.shareholders.getShareholderDraft()
     return toShareholder(parseShareholder(response.data))
   } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      return null
+    }
     return rejectWithValue(getErrorMessage(error))
   }
 })

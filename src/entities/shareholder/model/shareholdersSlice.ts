@@ -37,6 +37,9 @@ const shareholdersSlice = createSlice({
     setMinShare: (state, action: PayloadAction<number>) => {
       state.minShare = action.payload
     },
+    clearShareholderDraft: (state) => {
+      state.shareholderDraft = null
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -146,5 +149,5 @@ const shareholdersSlice = createSlice({
   },
 })
 
-export const { setMinShare } = shareholdersSlice.actions
+export const { clearShareholderDraft, setMinShare } = shareholdersSlice.actions
 export default shareholdersSlice.reducer

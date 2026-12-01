@@ -24,12 +24,6 @@
   box-shadow: 0 0 0 0.2rem rgba(255, 179, 124, 0.25);
 }
 
-.addShareInputs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
 .addImagePreview,
 .addVideoPreview {
   display: block;
