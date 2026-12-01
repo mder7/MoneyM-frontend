@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <title>MoneyM — переход к странице</title>
+    <script>
+      const base = "/MoneyM-frontend/";
+      const route = location.pathname + location.search + location.hash;
+      location.replace(base + '?__pages_route=' + encodeURIComponent(route));
+    </script>
+  </head>
+  <body><a href="/MoneyM-frontend/">Открыть MoneyM</a></body>
+</html>
