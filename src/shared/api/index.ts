@@ -1,6 +1,4 @@
 import { Api } from './Api'
+import { backendConfig } from './backendConfig'
 
-export const api = new Api({
-  baseURL: '/api',
-  withCredentials: true,
-})
+export const api = new Api(backendConfig)

@@ -32,6 +32,18 @@ export const TilesPage: FC = () => {
   // при первом рендере загружаем всю плитку
   useEffect(() => {
     void dispatch(getShareholdersList())
+
+    const refreshOnWindowFocus = () => {
+      if (document.visibilityState === 'visible') {
+        void dispatch(getShareholdersList())
+      }
+    }
+    window.addEventListener('focus', refreshOnWindowFocus)
+    document.addEventListener('visibilitychange', refreshOnWindowFocus)
+    return () => {
+      window.removeEventListener('focus', refreshOnWindowFocus)
+      document.removeEventListener('visibilitychange', refreshOnWindowFocus)
+    }
   }, [dispatch, isAuthenticated])
 
   const handleLikeShareholder = async (shareholderId: number) => {

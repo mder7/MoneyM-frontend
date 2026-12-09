@@ -7,17 +7,18 @@ import { LoginPage } from '../pages/LoginPage/LoginPage'
 import { AddPage } from '../pages/AddPage/AddPage'
 import { CreatorRoute } from './CreatorRoute'
 import { ROUTES } from '../shared/config/routes'
+import { IS_PAGES_BUILD } from '../shared/config/environment'
 
 export const App: FC = () => (
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       <Route element={<AppLayout />}>
         <Route path="/" element={<Navigate to={ROUTES.FEED} replace />} />
         <Route path={ROUTES.TILES} element={<TilesPage />} />
-        <Route path={ROUTES.LOGIN} element={<LoginPage />} />
+        <Route path={ROUTES.LOGIN} element={IS_PAGES_BUILD ? <Navigate to={ROUTES.TILES} replace /> : <LoginPage />} />
         <Route
           path={ROUTES.ADD}
-          element={
+          element={IS_PAGES_BUILD ? <Navigate to={ROUTES.TILES} replace /> :
             <CreatorRoute>
               <AddPage />
             </CreatorRoute>

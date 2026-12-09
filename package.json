@@ -6,8 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:pages": "tsc -b && vite build --mode pages && node scripts/prepare-pages.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
+    "preview:pages": "vite preview --mode pages",
+    "predeploy": "npm run build:pages",
+    "deploy": "gh-pages -d dist --nojekyll",
     "generate-api": "node scripts/generate-api.mjs"
   },
   "dependencies": {
@@ -29,10 +33,12 @@
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
+    "gh-pages": "^6.3.0",
     "globals": "^17.13.0",
     "swagger-typescript-api": "^13.14.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.72.0",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

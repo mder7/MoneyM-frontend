@@ -11,6 +11,7 @@ import {
 } from '../../entities/auth/model/authSlice'
 import { authAxios } from '../../shared/api/authAxios'
 import { ROUTES } from '../../shared/config/routes'
+import { IS_PAGES_BUILD } from '../../shared/config/environment'
 import './TabBar.css'
 
 // Нижняя навигационная панель из 4 пунктов.
@@ -92,6 +93,8 @@ export const TabBar: FC = () => {
           <Nav.Link
             as={NavLink}
             to={ROUTES.LOGIN}
+            disabled={IS_PAGES_BUILD}
+            title={IS_PAGES_BUILD ? 'Вход доступен в версии с подключением к серверу' : undefined}
             className={`tabBarItem ${location.pathname === ROUTES.LOGIN ? 'tabBarItemActive' : ''}`}
           >
             <span className="tabBarIcon">→</span>

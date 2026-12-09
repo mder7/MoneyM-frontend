@@ -46,7 +46,22 @@ export const FeedPage: FC = () => {
     if (!Number.isNaN(cardId)) {
       void dispatch(getShareholderFeedById({ id: cardId, next: false }))
     }
-  }, [dispatch, id])
+
+    const refreshOnWindowFocus = () => {
+      if (document.visibilityState !== 'visible') return
+      if (cardId === undefined) {
+        void dispatch(getShareholderFeed())
+      } else if (!Number.isNaN(cardId)) {
+        void dispatch(getShareholderFeedById({ id: cardId, next: false }))
+      }
+    }
+    window.addEventListener('focus', refreshOnWindowFocus)
+    document.addEventListener('visibilitychange', refreshOnWindowFocus)
+    return () => {
+      window.removeEventListener('focus', refreshOnWindowFocus)
+      document.removeEventListener('visibilitychange', refreshOnWindowFocus)
+    }
+  }, [dispatch, id, isAuthenticated])
 
   // «Далее»: GET /feed/{id}?next=true и переход на адрес следующей карточки
   const handleNext = async () => {
@@ -113,19 +128,19 @@ export const FeedPage: FC = () => {
           <Button
             className={`feedLikeButton ${card.isLiked ? 'feedLikeButtonLiked' : ''}`}
             aria-pressed={card.isLiked}
-            aria-label="Поставить лайк"
-            title="Поставить лайк"
-            disabled={isLoading || card.isLiked}
+            aria-label={card.isLiked ? 'Лайк поставлен' : 'Поставить лайк'}
+            title={card.isLiked ? 'Лайк поставлен' : 'Поставить лайк'}
+            disabled={isLoading}
             onClick={handleLikeShareholder}
           >
-            ♥
+            {card.isLiked ? '♥' : '♡'}
           </Button>
         ) : (
           <span
             className={`feedLikeIcon ${card.isLiked ? 'feedLikeIconLiked' : ''}`}
             aria-hidden="true"
           >
-            ♥
+            {card.isLiked ? '♥' : '♡'}
           </span>
         )}
         <div className="feedShareValue">{card.likesCount}</div>

@@ -2,27 +2,34 @@
   left: 50% !important;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 390px;
-  padding: 0;
+  max-width: var(--app-max-width);
+  padding: 0 0 var(--safe-area-bottom);
   background: #fff;
-  border-top: 1px solid #e5e7eb;
+  border: none;
+  box-shadow: 0 -2px 12px rgba(20, 33, 61, 0.08);
   flex-direction: column;
 }
 
 .tabBarNav {
   width: 100%;
+  min-height: var(--tab-bar-height);
   display: flex;
   flex-direction: row;
 }
 
 .tabBarItem {
-  flex: 1;
+  flex: 1 1 0;
+  min-width: 0;
   display: flex !important;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2px;
-  padding: 8px 0 !important;
+  padding: 8px 4px !important;
   font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
   color: #9ca3af !important;
 }
 
@@ -45,4 +52,11 @@
   padding: 6px 12px;
   color: #b42318;
   font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+  .tabBarItem {
+    font-size: 14px;
+  }
 }

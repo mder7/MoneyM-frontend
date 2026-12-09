@@ -22,6 +22,11 @@ export interface LikeDto {
   value: 0 | 1;
 }
 
+export interface LikeResultDto {
+  likesCount: number;
+  isLiked: boolean;
+}
+
 export interface RegisterUserDto {
   login: string;
   /** @minLength 6 */
@@ -359,12 +364,13 @@ export class Api<
      * @secure
      */
     likeShareholder: (id: number, data: LikeDto, params: RequestParams = {}) =>
-      this.request<void, any>({
+      this.request<LikeResultDto, any>({
         path: `/shareholders/${id}/like`,
         method: "POST",
         body: data,
         secure: true,
         type: ContentType.Json,
+        format: "json",
         ...params,
       }),
   };

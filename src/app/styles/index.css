@@ -1,20 +1,38 @@
+:root {
+  --app-max-width: 1200px;
+  --tab-bar-height: 64px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --page-padding: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
+  overflow-x: clip;
   background: #e9ebef;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* приложение — колонка 390px по центру, как экран телефона */
+/* Общая ширина для страниц и нижней навигации: от ширины экрана до 1200px. */
 .appShell {
-  max-width: 390px;
+  width: 100%;
+  max-width: var(--app-max-width);
   min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
   background: #f4f5f7;
   box-shadow: 0 0 24px rgba(0, 0, 0, 0.12);
 }
 
 .appContent {
-  padding-bottom: 60px; /* место под нижнюю навигацию */
+  display: flow-root;
+  min-width: 0;
+  padding-bottom: calc(var(--tab-bar-height) + var(--safe-area-bottom));
 }
 
 .loadingOverlay {
@@ -27,4 +45,17 @@ body {
   gap: 12px;
   background: rgba(244, 245, 247, 0.72);
   color: #14213d;
+}
+
+/* Планшет: боковые отступы 24px; компьютер: 32px. */
+@media (min-width: 768px) {
+  :root {
+    --page-padding: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-padding: 32px;
+  }
 }

@@ -3,9 +3,10 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import type { RootState } from '../../../app/store'
 import { api } from '../../../shared/api'
 import { toProxyUrl } from '../../../shared/config/routes'
+import { IS_PAGES_BUILD } from '../../../shared/config/environment'
 import { SHAREHOLDERS_MOCK } from './mock'
 import type { Shareholder } from './types'
-import type { LikeDto, PublishShareholderDto } from '../../../shared/api/Api'
+import type { LikeDto, LikeResultDto, PublishShareholderDto } from '../../../shared/api/Api'
 
 export interface AddShareholderDraftBody {
   fullName: string
@@ -96,6 +97,10 @@ export const getShareholdersList = createAsyncThunk<
   const { minShare } = getState().shareholders
   const { isAuthenticated } = getState().auth
 
+  if (IS_PAGES_BUILD) {
+    return SHAREHOLDERS_MOCK.filter((shareholder) => shareholder.ownershipShare >= minShare)
+  }
+
   try {
     const response = await api.shareholders.getShareholdersList({ minShare })
     return parseShareholders(response.data).map(toShareholder)
@@ -114,6 +119,10 @@ export const getShareholderFeed = createAsyncThunk<
   void,
   { state: RootState; rejectValue: string }
 >('shareholders/getShareholderFeed', async (_, { getState, rejectWithValue }) => {
+  if (IS_PAGES_BUILD) {
+    const mockShareholder = findMockFeedCard()
+    return mockShareholder ?? rejectWithValue('Акционеры не найдены')
+  }
   try {
     const response = await api.shareholders.getShareholderFeed()
     return toShareholder(parseShareholder(response.data))
@@ -133,6 +142,10 @@ export const getShareholderFeedById = createAsyncThunk<
 >(
   'shareholders/getShareholderFeedById',
   async ({ id, next }, { getState, rejectWithValue }) => {
+    if (IS_PAGES_BUILD) {
+      const mockShareholder = findMockFeedCard(id, next)
+      return mockShareholder ?? rejectWithValue('Акционер не найден')
+    }
     try {
       const response = await api.shareholders.getShareholderFeedById(id, {
         next: next ? 'true' : 'false',
@@ -204,34 +217,31 @@ export const deleteShareholder = createAsyncThunk<
 })
 
 export const likeShareholder = createAsyncThunk<
-  number,
+  LikeResultDto & { id: number },
   number,
   { state: RootState; rejectValue: string }
 >(
   'shareholders/likeShareholder',
-  async (id, { rejectWithValue }) => {
+  async (id, { getState, rejectWithValue }) => {
     try {
-      const body: LikeDto = { value: 1 }
-      await api.shareholders.likeShareholder(id, body)
-      return id
+      const state = getState()
+      const feedShareholder =
+        state.shareholders.feedCard?.id === id
+          ? state.shareholders.feedCard
+          : null
+      const listShareholder = state.shareholders.shareholders.find(
+        (shareholder) => shareholder.id === id,
+      )
+      const isLiked =
+        feedShareholder?.isLiked ?? listShareholder?.isLiked ?? false
+      const body: LikeDto = { value: isLiked ? 0 : 1 }
+      const response = await api.shareholders.likeShareholder(id, body)
+      return { id, ...response.data }
     } catch (error) {
       return rejectWithValue(getErrorMessage(error))
     }
   },
   {
-    condition: (shareholderId, { getState }) => {
-      const state = getState()
-      if (!state.auth.isAuthenticated) return false
-
-      const feedShareholder =
-        state.shareholders.feedCard?.id === shareholderId
-          ? state.shareholders.feedCard
-          : null
-      const listShareholder = state.shareholders.shareholders.find(
-        (shareholder) => shareholder.id === shareholderId,
-      )
-
-      return !(feedShareholder?.isLiked || listShareholder?.isLiked)
-    },
+    condition: (_, { getState }) => getState().auth.isAuthenticated,
   },
 )

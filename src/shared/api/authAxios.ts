@@ -1,6 +1,4 @@
 import axios from 'axios'
+import { backendConfig } from './backendConfig'
 
-export const authAxios = axios.create({
-  baseURL: '/api',
-  withCredentials: true,
-})
+export const authAxios = axios.create(backendConfig)

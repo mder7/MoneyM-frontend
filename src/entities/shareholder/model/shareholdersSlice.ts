@@ -85,17 +85,17 @@ const shareholdersSlice = createSlice({
       })
       .addCase(likeShareholder.fulfilled, (state, action) => {
         state.shareholders = state.shareholders.map((shareholder) =>
-          shareholder.id === action.payload
+          shareholder.id === action.payload.id
             ? {
                 ...shareholder,
-                likesCount: shareholder.likesCount + (shareholder.isLiked ? 0 : 1),
-                isLiked: true,
+                likesCount: action.payload.likesCount,
+                isLiked: action.payload.isLiked,
               }
             : shareholder,
         )
-        if (state.feedCard?.id === action.payload) {
-          if (!state.feedCard.isLiked) state.feedCard.likesCount += 1
-          state.feedCard.isLiked = true
+        if (state.feedCard?.id === action.payload.id) {
+          state.feedCard.likesCount = action.payload.likesCount
+          state.feedCard.isLiked = action.payload.isLiked
         }
       })
       .addMatcher(

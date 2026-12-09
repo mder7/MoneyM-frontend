@@ -53,7 +53,7 @@ export const ShareholderCard: FC<Props> = ({
       <div className="shCardMeta">
         <span>{ownershipShare}%</span>
         <span className={`shCardLikes ${isLiked ? 'shCardLiked' : ''}`}>
-          ♥ {likesCount}
+          {isLiked ? '♥' : '♡'} {likesCount}
         </span>
       </div>
       {isAuthenticated && (
@@ -61,7 +61,7 @@ export const ShareholderCard: FC<Props> = ({
           <Button
             className="shCardAction"
             variant="link"
-            disabled={loading || isLiked}
+            disabled={loading}
             onClick={(event) => {
               event.stopPropagation()
               onLike()

@@ -1,14 +1,15 @@
 import type { Shareholder } from './types'
+import { DEFAULT_IMAGE, DEFAULT_VIDEO } from '../../../shared/config/routes'
 
-// Mock-коллекция: используется, когда веб-сервис недоступен.
-// imageUrl и videoUrl пустые — показываются изображение и видео по умолчанию.
+// На GitHub Pages используется всегда, локально — при недоступности веб-сервиса.
+// Изображения и видео поставляются с приложением, без MinIO и внешних адресов.
 export const SHAREHOLDERS_MOCK: Shareholder[] = [
   {
     id: 1,
     fullName: 'Александр Чачава',
     shortDescription: 'Крупнейший индивидуальный акционер компании',
-    imageUrl: null,
-    videoUrl: null,
+    imageUrl: DEFAULT_IMAGE,
+    videoUrl: DEFAULT_VIDEO,
     ownershipShare: 19.69,
     preferredShare: 10,
     likesCount: 3,
@@ -19,8 +20,8 @@ export const SHAREHOLDERS_MOCK: Shareholder[] = [
     id: 2,
     fullName: 'Команда менеджеров (FMP)',
     shortDescription: 'Менеджмент компании',
-    imageUrl: null,
-    videoUrl: null,
+    imageUrl: DEFAULT_IMAGE,
+    videoUrl: DEFAULT_VIDEO,
     ownershipShare: 16.3,
     preferredShare: 4,
     likesCount: 3,
@@ -31,8 +32,8 @@ export const SHAREHOLDERS_MOCK: Shareholder[] = [
     id: 3,
     fullName: 'Каталитик Пипл',
     shortDescription: 'Институциональный инвестор',
-    imageUrl: null,
-    videoUrl: null,
+    imageUrl: DEFAULT_IMAGE,
+    videoUrl: DEFAULT_VIDEO,
     ownershipShare: 9.89,
     preferredShare: 12,
     likesCount: 2,
@@ -43,8 +44,8 @@ export const SHAREHOLDERS_MOCK: Shareholder[] = [
     id: 4,
     fullName: 'Администраторы программы мотивации',
     shortDescription: 'Программа мотивации сотрудников',
-    imageUrl: null,
-    videoUrl: null,
+    imageUrl: DEFAULT_IMAGE,
+    videoUrl: DEFAULT_VIDEO,
     ownershipShare: 3.62,
     preferredShare: 0,
     likesCount: 2,

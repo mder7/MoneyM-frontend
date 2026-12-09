@@ -1,17 +1,23 @@
 .shCard {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
   border: none;
   border-radius: 14px;
   overflow: hidden;
+  background: #fff;
   box-shadow: 0 2px 8px rgba(20, 33, 61, 0.08);
   cursor: pointer;
 }
 
 .shCardImage {
+  width: 100%;
   height: 150px;
   object-fit: cover;
 }
 
 .shCardBody {
+  min-width: 0;
   padding: 10px 12px;
 }
 
@@ -20,13 +26,17 @@
   font-weight: 600;
   color: #14213d;
   margin-bottom: 6px;
+  overflow-wrap: anywhere;
 }
 
 .shCardMeta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  font-size: 13px;
+  gap: 4px 8px;
+  font-size: 14px;
   color: #6b7280;
+  overflow-wrap: anywhere;
 }
 
 .shCardLikes {
@@ -34,27 +44,67 @@
 }
 
 .shCardLiked {
-  color: #e05a5a;
+  color: #e53935;
 }
 
 .shCardActions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  margin: 8px -4px -4px;
+  gap: 6px;
+  margin-top: 8px;
 }
 
 .shCardAction {
-  padding: 2px 4px;
+  --bs-btn-active-bg: #ff9a54;
+  --bs-btn-disabled-bg: #ffb37c;
+  --bs-btn-disabled-color: #14213d;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 20px;
+  background: #ffb37c;
   color: #14213d;
-  font-size: 12px;
+  font-size: 14px;
   text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .shCardAction:hover,
 .shCardAction:focus {
-  color: #ff9a54;
+  background: #ff9a54;
+  color: #14213d;
 }
 
 .shCardDelete {
   color: #b42318;
+}
+
+/* Высота фото: 150px на смартфоне, 180px на планшете, 200px на компьютере.
+   Ширину карточки определяет колонка Grid, высоту текста не обрезаем. */
+@media (max-width: 359px) {
+  .shCardImage {
+    height: 180px;
+  }
+}
+
+@media (min-width: 768px) {
+  .shCardImage {
+    height: 180px;
+  }
+
+  .shCardBody {
+    padding: 14px 16px;
+  }
+
+  .shCardTitle {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .shCardImage {
+    height: 200px;
+  }
 }
